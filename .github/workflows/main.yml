@@ -9,6 +9,12 @@ jobs:
       - uses: actions/checkout@v4
       - run: unzip -q jarvis-android.zip
       - run: sed -i "s/BARAN_INSTAGRAM_KULLANICI_ADI/baran/" jarvis-android/app/src/main/java/com/example/jarvis/JarvisService.kt
+      - run: |
+          curl -L -o m.zip https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
+          unzip -q m.zip
+          mkdir -p jarvis-android/app/src/main/assets
+          mv vosk-model-small-en-us-0.15 jarvis-android/app/src/main/assets/model
+          echo $(date +%s) > jarvis-android/app/src/main/assets/model/uuid
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
