@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q jarvis-android.zip
-      - run: sed -i "s/baran/" jarvis-android/app/src/main/java/com/example/jarvis/JarvisService.kt
+      - run: sed -i "s/BARAN_INSTAGRAM_KULLANICI_ADI/baran/" jarvis-android/app/src/main/java/com/example/jarvis/JarvisService.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
